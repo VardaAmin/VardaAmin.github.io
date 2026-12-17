@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* Theme is switched with data-theme on <html>; see layout.tsx. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens
+ * paper / ink: warm neutrals, never pure white or black
+ * accent: oxidised copper, used sparingly for signal, focus and state
+ * signal: a muted phosphor green used only in technical drawings
+ */
+:root,
+[data-theme="light"] {
+  --paper: #f3f1ec;
+  --paper-2: #ebe8e1;
+  --ink: #17171a;
+  --ink-2: #3d3c3f;
+  --muted: #6e6b66;
+  --line: rgb(23 23 26 / 0.12);
+  --line-strong: rgb(23 23 26 / 0.28);
+  --accent: #b0532a;
+  --accent-soft: rgb(176 83 42 / 0.1);
+  --signal: #3f6f5a;
+  --grid: rgb(23 23 26 / 0.06);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0f1011;
+  --paper-2: #16181a;
+  --ink: #e8e5df;
+  --ink-2: #c4c1bb;
+  --muted: #8b8882;
+  --line: rgb(232 229 223 / 0.1);
+  --line-strong: rgb(232 229 223 / 0.24);
+  --accent: #df8352;
+  --accent-soft: rgb(223 131 82 / 0.12);
+  --signal: #7fb39b;
+  --grid: rgb(232 229 223 / 0.05);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-face), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small mono label used for metadata and section numbering */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Animated underline for text links */
+  .link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+  }
+  .link:hover,
+  .link:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Faint engineering grid, used behind the hero drawing */
+  .grid-paper {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
