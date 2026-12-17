@@ -41,8 +41,11 @@ export const featuredProjects: Project[] = [
     gallery: [
       fig("/images/fyp/shuttle-v6.jpg", 810, 506, "Render of the shuttle chassis with lift carriages", "Shuttle chassis (design v6) with the two lift carriages that switch between rail axes."),
       fig("/images/fyp/shuttle-on-rails.jpg", 960, 600, "Render of the shuttle sitting on the rack rails", "The shuttle on the rack rails at a junction between the two travel directions."),
+      fig("/images/fyp/wiring-overview.jpg", 2000, 1511, "Colour-coded wiring picture of the complete electrical system", "Complete wiring picture: battery and BMS, pre-charge and contactor, safety chain, NUCLEO-G474RE controller, six motor drives, 24 V inputs and ESP32-S3 gateway."),
       fig("/images/fyp/sim-precharge.jpg", 1100, 634, "LTspice plot of bus voltage and closing current for four pre-charge resistor values", "LTspice, pre-charge (S1). With 100 Ω the bus stalls near 12 V and the contactor closes into a large current spike; 4.7 Ω reaches 92–96 % before closing."),
       fig("/images/fyp/sim-estop.jpg", 1100, 634, "LTspice plot of speed and bus voltage during an emergency stop", "LTspice, emergency stop (S4). Opening the contactor at once pumps the DC bus to 48.8 V; braking first and opening it after a delay keeps the bus at battery voltage."),
+      fig("/images/fyp/kicad-mcu.jpg", 988, 585, "KiCad schematic sheet with the STM32 controller pin assignment", "KiCad, controller sheet: NUCLEO-G474RE pin assignment for drives, sensors, safety inputs and the ESP32-S3 link."),
+      fig("/images/fyp/kicad-motor-drives.jpg", 988, 585, "KiCad schematic sheet with six motor drive channels", "KiCad, motor drives sheet: six brushless drive channels."),
       fig("/images/fyp/grid-transfer-poster.jpg", 1200, 450, "Multi-camera CAD animation of a pallet transfer in a three by three grid", "Multi-camera motion study of a pallet transfer in a 3 × 3 storage grid, with close-ups of the wheel-set switch and platform lift.", "/images/fyp/grid-transfer.mp4"),
     ],
     problem: [
@@ -329,5 +332,40 @@ export const projectIndex: ProjectIndexEntry[] = [
     tools: ["Python", "Streamlit", "Groq API"],
     status: "Completed",
     href: "https://github.com/VardaAmin/my-first-ai-app",
+  },
+];
+
+
+/** Scroll story for the lead project on the home page. Visuals are chosen in Work.tsx by index. */
+export const shuttleStory = [
+  {
+    kicker: "Mechanics",
+    title: "It started with the chassis",
+    body: "SolidWorks models of the chassis, the two lift carriages and the wheel sets, sized with structural, torque and tipping calculations before any electronics were chosen.",
+  },
+  {
+    kicker: "Architecture",
+    title: "One wiring picture for the whole machine",
+    body: "An eight-sheet KiCad schematic with zero ERC errors: an 8S battery with BMS and pre-charge, an emergency-stop safety chain, an STM32 controller, six brushless drives, opto-isolated 24 V inputs and an ESP32-S3 gateway.",
+  },
+  {
+    kicker: "Simulation",
+    title: "The pre-charge circuit would have failed",
+    body: "In LTspice, a 100 Ω pre-charge resistor let the bus stall near 12 V, so the contactor closed into a 67 to 141 A spike. A 4.7 Ω resistor reaches 92 to 96 % of battery voltage first, and the spike drops to 9 to 14 A.",
+  },
+  {
+    kicker: "Safety",
+    title: "So would the emergency stop",
+    body: "Opening the contactor the instant an E-stop is pressed left the motors' regenerative energy nowhere to go and pumped the DC bus to 48.8 V. The safety chain now brakes first and opens the contactor after a short delay.",
+  },
+  {
+    kicker: "Control",
+    title: "Three layers, so slow tasks never block safe ones",
+    body: "Motor control, braking and safety inputs stay on the STM32, where timing is deterministic. The ESP32-S3 handles wireless and telemetry, and vision is planned for a separate Raspberry Pi 5.",
+  },
+  {
+    kicker: "Next",
+    title: "From simulation to a working prototype",
+    body: "The next steps are the prototype build, bench tests that compare measured values with the simulations, and a retrieval-planning study comparing A*, greedy heuristics and Q-learning.",
   },
 ];

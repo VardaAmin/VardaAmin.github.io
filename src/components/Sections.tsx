@@ -77,7 +77,7 @@ export function Research() {
 
         <Reveal className="mt-4 grid gap-6 border-t border-current/20 pt-10 md:grid-cols-12">
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-accent md:col-span-3">Intended direction</p>
-          <p className="font-serif text-[1.35rem] italic leading-[1.5] opacity-90 md:col-span-9">{researchDirection}</p>
+          <p className="font-serif text-[1.3rem] leading-[1.5] opacity-90 md:col-span-9">{researchDirection}</p>
         </Reveal>
       </Container>
     </section>

@@ -39,7 +39,7 @@ export function About() {
           title={
             <span id="about-title">
               An electrical engineer interested in how things work at the{" "}
-              <em className="text-accent">fundamental level</em>, and in turning that understanding into working
+              <em className="not-italic text-accent">fundamental level</em>, and in turning that understanding into working
               systems.
             </span>
           }

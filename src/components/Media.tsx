@@ -100,10 +100,10 @@ export function Media({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[90] flex flex-col bg-[#0f1011]/95 p-4 md:p-10"
+            className="fixed inset-0 z-[90] flex flex-col bg-[#08140f]/95 p-4 md:p-10"
             onClick={() => setOpen(false)}
           >
-            <div className="flex items-start justify-between gap-6 pb-4 text-[#e8e5df]">
+            <div className="flex items-start justify-between gap-6 pb-4 text-[#e3efe7]">
               <p className="max-w-[60rem] text-[0.85rem] leading-relaxed opacity-80">{figure.caption}</p>
               <button
                 type="button"

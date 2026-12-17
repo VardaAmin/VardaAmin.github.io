@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { featuredProjects, figures, projectIndex } from "@/content/projects";
+import { featuredProjects, figures, projectIndex, shuttleStory } from "@/content/projects";
 import type { Project, Status } from "@/content/types";
 import { Container, SectionHeader } from "./SectionHeader";
 import { Reveal } from "./primitives";
 import { Media } from "./Media";
 import { PpgQuality, ShuttleStack } from "./drawings";
+import { ScrollStory } from "./ScrollStory";
 
 export function StatusTag({ status }: { status: Status }) {
   const live = status === "In development" || status === "Ongoing research";
@@ -80,17 +81,31 @@ function LeadProject({ p }: { p: Project }) {
         </Reveal>
       )}
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-12">
-        <Reveal className="lg:col-span-5">
-          <h4 className="label mb-4">Control architecture</h4>
-          <ShuttleStack />
-        </Reveal>
-        <Reveal delay={0.05} className="grid min-w-0 gap-6 sm:grid-cols-2 lg:col-span-7">
-          {p.gallery?.filter((g) => g.src.includes("/sim-")).map((g) => (
-            <Media key={g.src} figure={g} aspect="11 / 7" fit="cover" />
-          ))}
-        </Reveal>
-      </div>
+      {p.slug === "pallet-shuttle" && p.gallery && (
+        <div className="mt-20">
+          <p className="label mb-8">How the design came together · scroll</p>
+          <ScrollStory
+            steps={shuttleStory}
+            visuals={[
+              "/images/fyp/shuttle-v6.jpg",
+              "/images/fyp/wiring-overview.jpg",
+              "/images/fyp/sim-precharge.jpg",
+              "/images/fyp/sim-estop.jpg",
+              null,
+              "/images/fyp/grid-transfer-poster.jpg",
+            ].map((src, i) => {
+              const g = p.gallery!.find((f) => f.src === src);
+              return g ? (
+                <Media key={i} figure={g} />
+              ) : (
+                <div key={i} className="border border-line bg-paper-2 p-6">
+                  <ShuttleStack />
+                </div>
+              );
+            })}
+          />
+        </div>
+      )}
     </article>
   );
 }

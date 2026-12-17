@@ -54,7 +54,7 @@ export function Hero() {
 
             <motion.blockquote
               {...rise(0.26)}
-              className="mt-8 max-w-[32rem] border-l border-accent pl-5 font-serif text-[1.3rem] italic leading-[1.45] text-ink"
+              className="mt-8 max-w-[32rem] border-l border-accent pl-5 font-serif text-[1.2rem] leading-[1.5] text-ink"
             >
               {profile.philosophy}
             </motion.blockquote>

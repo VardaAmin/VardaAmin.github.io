@@ -1,18 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/profile";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
-const sans = Geist({ variable: "--font-sans-face", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
-const serif = Newsreader({
-  variable: "--font-serif-face",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-});
+const sans = Inter({ variable: "--font-sans-face", subsets: ["latin"] });
+const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
+// Display face for names and headings (kept on the font-serif utility so components need no changes).
+const serif = Space_Grotesk({ variable: "--font-serif-face", subsets: ["latin"] });
 
 const description =
   "Warda Amin, Electrical Engineering student at the University of Central Punjab. Embedded systems, RISC-V and digital design, robotics and biomedical signal processing.";
@@ -49,8 +46,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f1ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1011" },
+    { media: "(prefers-color-scheme: light)", color: "#f1f5f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#08140f" },
   ],
 };
 
@@ -89,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <ScrollProgress />
         <Nav />
         <main id="main">{children}</main>
         <Footer />

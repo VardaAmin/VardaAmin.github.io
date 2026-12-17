@@ -5,38 +5,38 @@
 
 /*
  * Design tokens
- * paper / ink: warm neutrals, never pure white or black
- * accent: oxidised copper, used sparingly for signal, focus and state
- * signal: a muted phosphor green used only in technical drawings
+ * paper / ink: green-tinted neutrals, never pure white or black
+ * accent: forest green (light) / mint (dark), used for links, focus and state
+ * signal: a brighter green used in technical drawings
  */
 :root,
 [data-theme="light"] {
-  --paper: #f3f1ec;
-  --paper-2: #ebe8e1;
-  --ink: #17171a;
-  --ink-2: #3d3c3f;
-  --muted: #6e6b66;
-  --line: rgb(23 23 26 / 0.12);
-  --line-strong: rgb(23 23 26 / 0.28);
-  --accent: #b0532a;
-  --accent-soft: rgb(176 83 42 / 0.1);
-  --signal: #3f6f5a;
-  --grid: rgb(23 23 26 / 0.06);
+  --paper: #f1f5f0;
+  --paper-2: #e4ece4;
+  --ink: #0d1f16;
+  --ink-2: #2a3d33;
+  --muted: #56685d;
+  --line: rgb(13 31 22 / 0.12);
+  --line-strong: rgb(13 31 22 / 0.28);
+  --accent: #17633f;
+  --accent-soft: rgb(23 99 63 / 0.1);
+  --signal: #2e8b57;
+  --grid: rgb(13 31 22 / 0.06);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --paper: #0f1011;
-  --paper-2: #16181a;
-  --ink: #e8e5df;
-  --ink-2: #c4c1bb;
-  --muted: #8b8882;
-  --line: rgb(232 229 223 / 0.1);
-  --line-strong: rgb(232 229 223 / 0.24);
-  --accent: #df8352;
-  --accent-soft: rgb(223 131 82 / 0.12);
-  --signal: #7fb39b;
-  --grid: rgb(232 229 223 / 0.05);
+  --paper: #08140f;
+  --paper-2: #0e1f17;
+  --ink: #e3efe7;
+  --ink-2: #bcd0c3;
+  --muted: #86a091;
+  --line: rgb(227 239 231 / 0.1);
+  --line-strong: rgb(227 239 231 / 0.24);
+  --accent: #5fd49b;
+  --accent-soft: rgb(95 212 155 / 0.12);
+  --signal: #8fdcb4;
+  --grid: rgb(227 239 231 / 0.05);
   color-scheme: dark;
 }
 
@@ -53,7 +53,7 @@
   --color-signal: var(--signal);
 
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif-face), ui-serif, Georgia, serif;
+  --font-serif: var(--font-serif-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -68,7 +68,7 @@
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "cv11", "ss03";
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 

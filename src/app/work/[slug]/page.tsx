@@ -143,7 +143,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                   <Media
                     key={g.src}
                     figure={g}
-                    className={g.width / g.height > 2 ? "md:col-span-2" : ""}
+                    className={g.width / g.height > 2 || g.width >= 1600 ? "md:col-span-2" : ""}
                   />
                 ))}
               </div>
